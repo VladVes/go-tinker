@@ -69,3 +69,13 @@ func PopCount(x uint64) int {
 		pc[byte(x>>(6*8))] +
 		pc[byte(x>>(7*8))])
 }
+
+// тоже самое в цикле
+func PopCountCycle(x uint64) int {
+	sum := 0
+	//for i := 0; i < 8; i++ {
+	for i := range 8 {
+		sum += int(pc[byte(x>>(i*8))])
+	}
+	return sum
+}
